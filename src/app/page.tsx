@@ -50,7 +50,7 @@ export default function Home() {
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex items-center">
             <Heart className="h-6 w-6 mr-2 text-primary" />
-            <h1 className="text-xl font-headline font-bold">Amour Album</h1>
+            <h1 className="text-xl font-headline font-bold">Hello Tella😈😈😈</h1>
           </div>
           <div className="flex flex-1 items-center justify-end space-x-2">
             <ThemeToggle />
