@@ -1,11 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Wand2, Send, Heart } from "lucide-react";
 import { generatePersonalizedLoveMessage } from "@/ai/flows/generate-personalized-love-message";
+import { db } from "@/lib/firebase";
+import {
+  collection,
+  addDoc,
+  query,
+  orderBy,
+  onSnapshot,
+  Timestamp,
+} from "firebase/firestore";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -37,7 +46,7 @@ type NoteFormValues = z.infer<typeof noteSchema>;
 interface LoveNote {
   id: string;
   message: string;
-  timestamp: Date;
+  timestamp: Timestamp;
 }
 
 export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
@@ -49,6 +58,19 @@ export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
     resolver: zodResolver(noteSchema),
     defaultValues: { message: "" },
   });
+
+  useEffect(() => {
+    const q = query(collection(db, "love-notes"), orderBy("timestamp", "desc"));
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+      const notesData: LoveNote[] = [];
+      querySnapshot.forEach((doc) => {
+        notesData.push({ id: doc.id, ...doc.data() } as LoveNote);
+      });
+      setNotes(notesData);
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   const handleGenerateMessage = async () => {
     setIsGenerating(true);
@@ -67,20 +89,25 @@ export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
     }
   };
 
-  const onSubmit = (data: NoteFormValues) => {
-    // Here you would typically save to Firestore
-    const newNote: LoveNote = {
-      id: new Date().toISOString(),
-      message: data.message,
-      timestamp: new Date(),
-    };
-    setNotes([newNote, ...notes]);
-    form.reset();
-
-    toast({
-      title: "Ghi chú đã được lưu!",
-      description: "Tin nhắn ngọt ngào của bạn đã được giữ an toàn.",
-    });
+  const onSubmit = async (data: NoteFormValues) => {
+    try {
+      await addDoc(collection(db, "love-notes"), {
+        message: data.message,
+        timestamp: Timestamp.now(),
+      });
+      form.reset();
+      toast({
+        title: "Ghi chú đã được lưu!",
+        description: "Tin nhắn ngọt ngào của bạn đã được giữ an toàn.",
+      });
+    } catch (error) {
+      console.error("Error adding document: ", error);
+      toast({
+        variant: "destructive",
+        title: "Lỗi lưu ghi chú",
+        description: "Đã có lỗi xảy ra khi lưu tin nhắn của bạn.",
+      });
+    }
   };
 
   return (
@@ -144,7 +171,7 @@ export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
                     <div key={note.id} className="bg-muted/50 p-3 rounded-lg text-sm">
                       <p className="whitespace-pre-wrap">{note.message}</p>
                       <p className="text-xs text-muted-foreground mt-2 text-right">
-                        {note.timestamp.toLocaleDateString()}
+                        {note.timestamp.toDate().toLocaleDateString()}
                       </p>
                     </div>
                   ))}
