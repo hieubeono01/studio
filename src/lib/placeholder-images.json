@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "couple-beach",
+      "description": "A couple walking on the beach at sunset.",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "couple beach"
+    },
+    {
+      "id": "holding-hands",
+      "description": "Close-up of a couple holding hands.",
+      "imageUrl": "https://picsum.photos/seed/102/400/600",
+      "imageHint": "holding hands"
+    },
+    {
+      "id": "picnic-park",
+      "description": "A romantic picnic setup in a park.",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "romantic picnic"
+    },
+    {
+      "id": "city-night",
+      "description": "A couple enjoying the city view at night.",
+      "imageUrl": "https://picsum.photos/seed/104/600/800",
+      "imageHint": "couple city"
+    },
+    {
+      "id": "coffee-date",
+      "description": "Two cups of coffee on a table, implying a date.",
+      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageHint": "coffee date"
+    },
+    {
+      "id": "engagement-ring",
+      "description": "A hand with an engagement ring.",
+      "imageUrl": "https://picsum.photos/seed/106/400/600",
+      "imageHint": "engagement ring"
+    }
+  ]
 }
