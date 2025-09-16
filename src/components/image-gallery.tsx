@@ -30,8 +30,8 @@ export function ImageGallery() {
   const handleUpload = () => {
     // This is a placeholder for actual file upload logic to Firebase Storage
     toast({
-      title: "Upload not implemented",
-      description: "Connect to Firebase Storage to enable image uploads.",
+      title: "Tải lên chưa được triển khai",
+      description: "Kết nối với Firebase Storage để bật tính năng tải ảnh lên.",
     });
     setIsUploadDialogOpen(false);
   };
@@ -41,12 +41,12 @@ export function ImageGallery() {
       <Card className="h-full">
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="font-headline">Our Album</CardTitle>
-            <CardDescription>A collection of our best moments.</CardDescription>
+            <CardTitle className="font-headline">Album của chúng ta</CardTitle>
+            <CardDescription>Một bộ sưu tập những khoảnh khắc đẹp nhất của chúng ta.</CardDescription>
           </div>
           <Button size="sm" onClick={() => setIsUploadDialogOpen(true)}>
             <Upload className="mr-2 h-4 w-4" />
-            Upload Photo
+            Tải ảnh lên
           </Button>
         </CardHeader>
         <CardContent>
@@ -76,9 +76,9 @@ export function ImageGallery() {
       <Dialog open={isUploadDialogOpen} onOpenChange={setIsUploadDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Upload a new memory</DialogTitle>
+            <DialogTitle>Tải lên một kỷ niệm mới</DialogTitle>
             <DialogDescription>
-              Choose a photo that captures a special moment.
+              Chọn một bức ảnh ghi lại một khoảnh khắc đặc biệt.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
@@ -89,9 +89,9 @@ export function ImageGallery() {
               variant="outline"
               onClick={() => setIsUploadDialogOpen(false)}
             >
-              Cancel
+              Hủy
             </Button>
-            <Button onClick={handleUpload}>Upload</Button>
+            <Button onClick={handleUpload}>Tải lên</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -101,7 +101,7 @@ export function ImageGallery() {
         <DialogContent className="max-w-3xl p-0">
           <Image
             src={selectedImage || "https://picsum.photos/seed/1/1200/800"}
-            alt="Selected image preview"
+            alt="Xem trước hình ảnh đã chọn"
             width={1200}
             height={800}
             className="rounded-lg object-contain"

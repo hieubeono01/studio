@@ -30,11 +30,11 @@ const prompt = ai.definePrompt({
   name: 'generatePersonalizedLoveMessagePrompt',
   input: {schema: GeneratePersonalizedLoveMessageInputSchema},
   output: {schema: GeneratePersonalizedLoveMessageOutputSchema},
-  prompt: `You are a love message generator. You will generate a personalized love message based on the number of days of love.
+  prompt: `Bạn là một người tạo tin nhắn tình yêu. Bạn sẽ tạo một tin nhắn tình yêu được cá nhân hóa dựa trên số ngày yêu nhau.
 
-  Number of days of love: {{{daysOfLove}}}
+  Số ngày yêu: {{{daysOfLove}}}
 
-  Please generate a personalized love message. Keep it short and sweet.`,
+  Vui lòng tạo một tin nhắn tình yêu được cá nhân hóa. Giữ nó ngắn và ngọt ngào.`,
 });
 
 const generatePersonalizedLoveMessageFlow = ai.defineFlow(

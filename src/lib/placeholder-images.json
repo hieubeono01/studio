@@ -2,39 +2,39 @@
   "placeholderImages": [
     {
       "id": "couple-beach",
-      "description": "A couple walking on the beach at sunset.",
+      "description": "Một cặp đôi đi dạo trên bãi biển lúc hoàng hôn.",
       "imageUrl": "https://picsum.photos/seed/101/600/400",
-      "imageHint": "couple beach"
+      "imageHint": "cặp đôi bãi biển"
     },
     {
       "id": "holding-hands",
-      "description": "Close-up of a couple holding hands.",
+      "description": "Cận cảnh một cặp đôi đang nắm tay nhau.",
       "imageUrl": "https://picsum.photos/seed/102/400/600",
-      "imageHint": "holding hands"
+      "imageHint": "nắm tay"
     },
     {
       "id": "picnic-park",
-      "description": "A romantic picnic setup in a park.",
+      "description": "Một buổi dã ngoại lãng mạn trong công viên.",
       "imageUrl": "https://picsum.photos/seed/103/600/400",
-      "imageHint": "romantic picnic"
+      "imageHint": "dã ngoại lãng mạn"
     },
     {
       "id": "city-night",
-      "description": "A couple enjoying the city view at night.",
+      "description": "Một cặp đôi đang ngắm nhìn thành phố về đêm.",
       "imageUrl": "https://picsum.photos/seed/104/600/800",
-      "imageHint": "couple city"
+      "imageHint": "cặp đôi thành phố"
     },
     {
       "id": "coffee-date",
-      "description": "Two cups of coffee on a table, implying a date.",
+      "description": "Hai tách cà phê trên bàn, ngụ ý một buổi hẹn hò.",
       "imageUrl": "https://picsum.photos/seed/105/600/400",
-      "imageHint": "coffee date"
+      "imageHint": "hẹn hò cà phê"
     },
     {
       "id": "engagement-ring",
-      "description": "A hand with an engagement ring.",
+      "description": "Một bàn tay với chiếc nhẫn đính hôn.",
       "imageUrl": "https://picsum.photos/seed/106/400/600",
-      "imageHint": "engagement ring"
+      "imageHint": "nhẫn đính hôn"
     }
   ]
 }

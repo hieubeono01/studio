@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
   title: "Hello Tella😈😈😈",
-  description: "A special place for your love story.",
+  description: "Một nơi đặc biệt cho câu chuyện tình yêu của bạn.",
 };
 
 export default function RootLayout({

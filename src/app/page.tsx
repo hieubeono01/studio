@@ -77,7 +77,7 @@ export default function Home() {
       <footer className="py-6 md:px-8 md:py-0 border-t">
         <div className="container flex flex-col items-center justify-center gap-4 md:h-24 md:flex-row">
           <p className="text-center text-sm leading-loose text-muted-foreground">
-            Made with <Heart className="inline h-4 w-4 text-primary animate-pulse" /> for my love.
+            Làm với <Heart className="inline h-4 w-4 text-primary animate-pulse" /> cho tình yêu của tôi.
           </p>
         </div>
       </footer>

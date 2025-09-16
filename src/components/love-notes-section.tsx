@@ -29,7 +29,7 @@ import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "./ui/scroll-area";
 
 const noteSchema = z.object({
-  message: z.string().min(3, "Your message is too short.").max(500, "Your message is too long."),
+  message: z.string().min(3, "Tin nhắn của bạn quá ngắn.").max(500, "Tin nhắn của bạn quá dài."),
 });
 
 type NoteFormValues = z.infer<typeof noteSchema>;
@@ -59,8 +59,8 @@ export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
       console.error("AI message generation failed:", error);
       toast({
         variant: "destructive",
-        title: "Oh no! Something went wrong.",
-        description: "Couldn't generate a message. Please try again.",
+        title: "Ôi không! Đã có lỗi xảy ra.",
+        description: "Không thể tạo tin nhắn. Vui lòng thử lại.",
       });
     } finally {
       setIsGenerating(false);
@@ -78,8 +78,8 @@ export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
     form.reset();
 
     toast({
-      title: "Note Saved!",
-      description: "Your sweet message has been kept safe.",
+      title: "Ghi chú đã được lưu!",
+      description: "Tin nhắn ngọt ngào của bạn đã được giữ an toàn.",
     });
   };
 
@@ -88,10 +88,10 @@ export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
       <CardHeader>
         <CardTitle className="font-headline flex items-center">
           <Heart className="w-6 h-6 mr-2 text-primary" />
-          Love Notes
+          Ghi chú yêu thương
         </CardTitle>
         <CardDescription>
-          Leave a sweet message for your loved one.
+          Để lại một tin nhắn ngọt ngào cho người bạn yêu thương.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-grow flex flex-col gap-4">
@@ -105,10 +105,10 @@ export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
               name="message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="sr-only">Your message</FormLabel>
+                  <FormLabel className="sr-only">Tin nhắn của bạn</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Whisper something sweet..."
+                      placeholder="Thì thầm điều gì đó ngọt ngào..."
                       className="resize-none"
                       rows={4}
                       {...field}
@@ -127,10 +127,10 @@ export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
                 disabled={isGenerating}
               >
                 <Wand2 className="mr-2 h-4 w-4" />
-                {isGenerating ? "Generating..." : "Generate with AI"}
+                {isGenerating ? "Đang tạo..." : "Tạo bằng AI"}
               </Button>
               <Button type="submit" size="sm">
-                Send
+                Gửi
                 <Send className="ml-2 h-4 w-4" />
               </Button>
             </div>
@@ -151,8 +151,8 @@ export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
                 </div>
               ) : (
                 <div className="text-center text-muted-foreground py-10">
-                  <p>No messages yet.</p>
-                  <p>Be the first to write one!</p>
+                  <p>Chưa có tin nhắn nào.</p>
+                  <p>Hãy là người đầu tiên viết nhé!</p>
                 </div>
               )}
           </ScrollArea>

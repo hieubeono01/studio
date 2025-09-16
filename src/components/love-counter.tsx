@@ -42,12 +42,12 @@ export function LoveCounter({
       </div>
       <div className="relative container mx-auto flex flex-col items-center justify-center text-center">
         <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">
-          Our Journey of Love
+          Hành trình tình yêu của chúng ta
         </h2>
         <div className="mt-8 flex flex-wrap justify-center items-center gap-4 md:gap-8">
-          <CounterBox value={years} label="Years of Affection" />
-          <CounterBox value={months} label="Months Together" />
-          <CounterBox value={days} label="Days of Love" />
+          <CounterBox value={years} label="Năm Yêu Thương" />
+          <CounterBox value={months} label="Tháng Bên Nhau" />
+          <CounterBox value={days} label="Ngày Yêu" />
         </div>
         <div className="mt-8">
           <Popover>
@@ -60,7 +60,7 @@ export function LoveCounter({
                 )}
               >
                 <CalendarIcon className="mr-2 h-4 w-4" />
-                {startDate ? format(startDate, "PPP") : <span>Pick a date</span>}
+                {startDate ? format(startDate, "PPP") : <span>Chọn một ngày</span>}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0">
