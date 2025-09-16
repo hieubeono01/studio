@@ -41,7 +41,7 @@ export function LoveCounter({
         <Heart className="w-1/2 h-1/2 text-primary/5 animate-pulse" />
       </div>
       <div className="relative container mx-auto flex flex-col items-center justify-center text-center">
-        <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">
+        <h2 className="font-romantic text-4xl md:text-5xl font-bold tracking-tight">
           Hành trình tình yêu của chúng ta
         </h2>
         <div className="mt-8 flex flex-wrap justify-center items-center gap-4 md:gap-8">
