@@ -60,17 +60,33 @@ export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
   });
 
   useEffect(() => {
-    const q = query(collection(db, "love-notes"), orderBy("timestamp", "desc"));
-    const unsubscribe = onSnapshot(q, (querySnapshot) => {
-      const notesData: LoveNote[] = [];
-      querySnapshot.forEach((doc) => {
-        notesData.push({ id: doc.id, ...doc.data() } as LoveNote);
+    try {
+      const q = query(collection(db, "love-notes"), orderBy("timestamp", "desc"));
+      const unsubscribe = onSnapshot(q, (querySnapshot) => {
+        const notesData: LoveNote[] = [];
+        querySnapshot.forEach((doc) => {
+          notesData.push({ id: doc.id, ...doc.data() } as LoveNote);
+        });
+        setNotes(notesData);
+      }, (error) => {
+        console.error("Error fetching notes:", error);
+        toast({
+          variant: "destructive",
+          title: "Lỗi kết nối Firestore",
+          description: "Không thể tải ghi chú. Vui lòng kiểm tra cấu hình Firebase và quy tắc bảo mật.",
+        });
       });
-      setNotes(notesData);
-    });
 
-    return () => unsubscribe();
-  }, []);
+      return () => unsubscribe();
+    } catch (error) {
+        console.error("Firestore not initialized or other error:", error);
+        toast({
+          variant: "destructive",
+          title: "Lỗi Firestore",
+          description: "Không thể khởi tạo kết nối đến Firestore. Hãy chắc chắn bạn đã thiết lập dự án Firebase.",
+        });
+    }
+  }, [toast]);
 
   const handleGenerateMessage = async () => {
     setIsGenerating(true);
@@ -105,7 +121,7 @@ export function LoveNotesSection({ daysOfLove }: { daysOfLove: number }) {
       toast({
         variant: "destructive",
         title: "Lỗi lưu ghi chú",
-        description: "Đã có lỗi xảy ra khi lưu tin nhắn của bạn.",
+        description: "Đã có lỗi xảy ra khi lưu tin nhắn của bạn. Vui lòng kiểm tra lại quy tắc bảo mật Firestore.",
       });
     }
   };
