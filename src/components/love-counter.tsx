@@ -44,6 +44,11 @@ export function LoveCounter({
         <h2 className="font-romantic text-4xl md:text-5xl font-bold tracking-tight">
           Hành trình tình yêu của chúng ta
         </h2>
+        <div className="mt-4 flex items-center gap-4 font-headline text-2xl">
+          <span>Đăng Hiếu</span>
+          <Heart className="w-6 h-6 text-primary" />
+          <span>Thanh Ngân</span>
+        </div>
         <div className="mt-8 flex flex-wrap justify-center items-center gap-4 md:gap-8">
           <CounterBox value={years} label="Năm Yêu Thương" />
           <CounterBox value={months} label="Tháng Bên Nhau" />
